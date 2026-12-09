@@ -1,0 +1,70 @@
+name: desk2app notify
+description: Send a push notification to your iPhone, or wait for a Face ID approval, from any GitHub Actions workflow.
+author: DIGEO
+branding:
+  icon: bell
+  color: blue
+inputs:
+  api-key:
+    description: desk2app server key (store it as a secret, e.g. DESK2APP_API_KEY).
+    required: true
+  title:
+    description: Notification title.
+    required: true
+  body:
+    description: Notification text.
+    required: false
+    default: ''
+  link:
+    description: Full https URL to open when the notification is tapped (default: this workflow run).
+    required: false
+    default: ''
+  user-id:
+    description: Send only to this user. Leave empty to reach everyone connected to the system.
+    required: false
+    default: ''
+  approval:
+    description: Set to "true" to ask for approval with Face ID and wait for the decision.
+    required: false
+    default: 'false'
+  approve-label:
+    description: Label of the approve button.
+    required: false
+    default: Approve
+  reject-label:
+    description: Label of the reject button.
+    required: false
+    default: Reject
+  timeout-minutes:
+    description: How long to wait for a decision (approval mode).
+    required: false
+    default: '20'
+  api-url:
+    description: desk2app API base URL.
+    required: false
+    default: https://desk2app.digeo.nl
+outputs:
+  id:
+    description: Notification or approval id.
+    value: ${{ steps.send.outputs.id }}
+  decision:
+    description: "approve" or "reject" (approval mode).
+    value: ${{ steps.send.outputs.decision }}
+runs:
+  using: composite
+  steps:
+    - id: send
+      shell: bash
+      env:
+        D2A_KEY: ${{ inputs.api-key }}
+        D2A_TITLE: ${{ inputs.title }}
+        D2A_BODY: ${{ inputs.body }}
+        D2A_LINK: ${{ inputs.link }}
+        D2A_USER: ${{ inputs.user-id }}
+        D2A_APPROVAL: ${{ inputs.approval }}
+        D2A_OK: ${{ inputs.approve-label }}
+        D2A_NO: ${{ inputs.reject-label }}
+        D2A_TIMEOUT: ${{ inputs.timeout-minutes }}
+        D2A_URL: ${{ inputs.api-url }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: ${{ github.action_path }}/send.sh
