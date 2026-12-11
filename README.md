@@ -37,6 +37,15 @@ Tapping the notification opens the workflow run.
 
 The step succeeds on approval and fails on rejection or timeout.
 
+## Why a "system without a website"?
+
+A desk2app *system* can notify everyone connected without a `user-id`, and its notifications can open any https link, such as this workflow run. A *portal* (a web app on your own domain) needs a `user-id`, and its links must be paths on that domain. If you use a portal key, set `user-id` and a `link` on your own domain.
+
+## Reliability
+
+- A retried request within the same run attempt never sends twice (a `dedupeKey` per run and step).
+- Network errors are retried; a failed status check while waiting doesn't fail the job, it just checks again.
+
 ## Inputs
 
 | Input | Required | Default | |
@@ -48,7 +57,7 @@ The step succeeds on approval and fails on rejection or timeout.
 | `user-id` | no | everyone | Send to one user only |
 | `approval` | no | `false` | Wait for a Face ID decision |
 | `approve-label` / `reject-label` | no | Approve / Reject | Button labels |
-| `timeout-minutes` | no | `20` | Wait time for a decision |
+| `timeout-minutes` | no | `20` | Wait time for a decision. The request on the phone expires at the same moment, so a late tap can't approve a job that already stopped |
 
 Outputs: `id`, `decision`.
 
