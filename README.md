@@ -5,7 +5,7 @@ Send a **push notification to your iPhone** from any GitHub Actions workflow, or
 ## Setup (2 minutes)
 
 1. Install [desk2app](https://apps.apple.com/app/desk2app/id6843775882) on your iPhone.
-2. In the [desk2app dashboard](https://desk2app.digeo.nl/dashboard): **Add a system without a website** → **Create server key** → **Show pairing code**, and scan it with the app.
+2. In the [desk2app dashboard](https://desk2app.com/dashboard): **Add a system without a website** → **Create server key** → **Show pairing code**, and scan it with the app.
 3. Add the key as repository secret `DESK2APP_API_KEY`.
 
 ## Notify when a job fails
@@ -60,6 +60,12 @@ A desk2app *system* can notify everyone connected without a `user-id`, and its n
 | `timeout-minutes` | no | `20` | Wait time for a decision. The request on the phone expires at the same moment, so a late tap can't approve a job that already stopped |
 
 Outputs: `id`, `decision`.
+
+## Questions people ask
+
+- [Approve a GitHub Actions deploy from your phone](https://desk2app.com/answers/github-actions-approve-deploy-from-phone)
+- [Phone alert when a cron job fails](https://desk2app.com/answers/cron-job-failure-phone-alert)
+- [Phone alerts and approvals for Claude Code and Codex](https://desk2app.com/answers/coding-agent-notify-and-approve-from-phone)
 
 More: [GitHub Actions guide](https://desk2app.com/integrations/github-actions) · [API quickstart](https://desk2app.com/docs/quickstart) · [MCP server](https://desk2app.com/docs/mcp)
 
