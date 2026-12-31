@@ -1,10 +1,10 @@
 # desk2app notify (GitHub Action)
 
-Send a **push notification to your iPhone** from any GitHub Actions workflow, or **pause a workflow until you approve it with Face ID** on your phone. Uses [desk2app](https://desk2app.com), one iPhone app for the web apps, automations and AI agents you build.
+Send a **push notification to your phone (iPhone or Android)** from any GitHub Actions workflow, or **pause a workflow until you approve it with Face ID** on your phone. Uses [desk2app](https://desk2app.com), one app for iPhone and Android for the web apps, automations and AI agents you build.
 
 ## Setup (2 minutes)
 
-1. Install [desk2app](https://apps.apple.com/app/desk2app/id6843775882) on your iPhone.
+1. Install desk2app on your phone ([iPhone](https://apps.apple.com/app/desk2app/id6843775882) or [Android](https://play.google.com/store/apps/details?id=com.desk2app.app)).
 2. In the [desk2app dashboard](https://desk2app.com/dashboard): **Add a system without a website** → **Create server key** → **Show pairing code**, and scan it with the app.
 3. Add the key as repository secret `DESK2APP_API_KEY`.
 

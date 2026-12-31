@@ -1,5 +1,5 @@
 name: desk2app notify
-description: Send a push notification to your iPhone, or wait for a Face ID approval, from any GitHub Actions workflow.
+description: Send a push notification to your phone (iPhone or Android), or wait for a Face ID approval, from any GitHub Actions workflow.
 author: DIGEO
 branding:
   icon: bell
